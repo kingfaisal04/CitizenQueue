@@ -23,7 +23,6 @@ import {
   ArrowRight,
   TrendingUp,
   AlertTriangle,
-  Sparkles,
   ShieldCheck
 } from 'lucide-react';
 import { AdmissionService } from '../../services/admissionService';
@@ -109,7 +108,7 @@ export default function CitizenDashboardPage() {
           </div>
 
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight">
-            Welcome, {profile.fullName || currentUser?.name || 'Emmanuel Mensah'}
+            Welcome, {profile.fullName || currentUser?.name || 'Mohammed Faisal'}
           </h1>
 
           <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
@@ -154,7 +153,7 @@ export default function CitizenDashboardPage() {
             ) : metrics.isReadyForReporting ? (
               <Calendar size={20} />
             ) : (
-              <Sparkles size={20} />
+              <AlertCircle size={20} />
             )}
           </div>
           <div>

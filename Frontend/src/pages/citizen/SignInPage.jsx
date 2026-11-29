@@ -425,19 +425,6 @@ export default function SignInPage() {
               <ShieldCheck size={14} className={activeRole === 'admin' ? 'text-cqTeal-600' : 'text-slate-400'} />
               <span>School Staff</span>
             </button>
-
-            {/* <button
-              type="button"
-              onClick={() => openForgotPassword()}
-              className={`py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 ${
-                activeRole === 'forgot_password'
-                  ? 'bg-white text-cqNavy-950 shadow-xs'
-                  : 'text-slate-500 hover:text-slate-900'
-              }`}
-            >
-              <KeyRound size={14} className={activeRole === 'forgot_password' ? 'text-cqTeal-600' : 'text-slate-400'} />
-              <span>Forgot Password</span>
-            </button> */}
           </div>
 
           {/* Form Error Message */}
@@ -490,7 +477,7 @@ export default function SignInPage() {
                   <input
                     type={showStudentPassword ? 'text' : 'password'}
                     required
-                    placeholder="XXXXXX"
+                    placeholder="xxxxxx"
                     value={studentPassword}
                     onChange={(e) => setStudentPassword(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-cqTeal-500 transition-colors pr-10"
@@ -707,7 +694,7 @@ export default function SignInPage() {
                   <input
                     type={showAdminPassword ? 'text' : 'password'}
                     required
-                    placeholder="XXXXXX"
+                    placeholder="xxxxxx"
                     value={adminPassword}
                     onChange={(e) => setAdminPassword(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-cqTeal-500 transition-colors pr-10"
@@ -781,22 +768,6 @@ export default function SignInPage() {
                         <Phone size={13} className={forgotMode === 'phone' ? 'text-cqTeal-600' : 'text-slate-400'} />
                         <span>By Phone</span>
                       </button>
-
-                      {/* <button
-                        type="button"
-                        onClick={() => {
-                          setForgotMode('index');
-                          setFormError('');
-                        }}
-                        className={`py-1.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 ${
-                          forgotMode === 'index'
-                            ? 'bg-white text-cqNavy-950 shadow-xs'
-                            : 'text-slate-500 hover:text-slate-900'
-                        }`}
-                      >
-                        <School size={13} className={forgotMode === 'index' ? 'text-cqTeal-600' : 'text-slate-400'} />
-                        <span>By Index No.</span>
-                      </button> */}
                     </div>
                   </div>
 
@@ -827,9 +798,9 @@ export default function SignInPage() {
                         required
                         placeholder={
                           forgotMode === 'email'
-                            ? 'Enter email address used at registration'
+                            ? 'Enter email address'
                             : forgotMode === 'phone'
-                            ? 'Enter mobile phone (e.g. +233 24 411 2233 or 0244112233)'
+                            ? 'Enter Phone Number'
                             : 'Enter 10-digit BECE Index Number'
                         }
                         value={forgotIdentifier}
@@ -896,34 +867,6 @@ export default function SignInPage() {
               {/* STEP 2: VERIFY OTP & SET NEW PASSWORD */}
               {forgotStep === 'reset' && (
                 <form onSubmit={handleResetPasswordSubmit} className="space-y-4">
-                  
-                  {/* Destination Info & Quick Demo Helper */}
-                  <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-500">Destination:</span>
-                      <span className="font-semibold text-slate-900 font-mono">{maskedDestination}</span>
-                    </div>
-                    <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-200/60">
-                      <span className="text-slate-500">Delivery Channel:</span>
-                      <span className="font-semibold text-cqTeal-700 capitalize">{forgotChannel}</span>
-                    </div>
-                    {devOtp && (
-                      <div className="mt-2 pt-1.5 border-t border-dashed border-cqTeal-200 flex items-center justify-between">
-                        <span className="text-[11px] font-semibold text-cqTeal-700 flex items-center gap-1">
-                          <Sparkles size={12} />
-                          <span>Demo OTP Code:</span>
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setOtpCode(devOtp)}
-                          className="px-2 py-0.5 bg-cqTeal-100 hover:bg-cqTeal-200 text-cqTeal-800 rounded font-mono text-xs font-bold transition-colors"
-                        >
-                          Auto-fill {devOtp}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
                   {/* 6-Digit OTP Input */}
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
@@ -955,17 +898,14 @@ export default function SignInPage() {
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
                       <label className="text-xs font-semibold text-slate-700">
-                        New Password (min. 8 characters)
+                        New Password
                       </label>
-                      <span className="text-[10px] text-cqTeal-600 font-medium">
-                        At least 1 letter
-                      </span>
                     </div>
                     <div className="relative">
                       <input
                         type={showNewPassword ? 'text' : 'password'}
                         required
-                        placeholder="At least 8 characters (no max limit)"
+                        placeholder="At least 8 characters"
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-cqTeal-500 pr-10"
@@ -979,9 +919,6 @@ export default function SignInPage() {
                         {showNewPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
                     </div>
-                    <p className="text-[10px] text-slate-500">
-                      Must be &ge; 8 characters with at least one letter. No maximum limit.
-                    </p>
                   </div>
 
                   {/* Confirm New Password */}
@@ -1012,9 +949,6 @@ export default function SignInPage() {
                         {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
                     </div>
-                    <p className="text-[10px] text-slate-500">
-                      Must match password exactly.
-                    </p>
                   </div>
 
                   <button
@@ -1033,7 +967,7 @@ export default function SignInPage() {
                       className="text-xs font-medium text-slate-500 hover:text-slate-800 inline-flex items-center gap-1"
                     >
                       <ArrowLeft size={12} />
-                      <span>Change identifier or delivery channel</span>
+                      <span>Change delivery channel</span>
                     </button>
                   </div>
                 </form>
@@ -1080,37 +1014,6 @@ export default function SignInPage() {
             </div>
           )}
 
-          {/* Discreet Sample Fill Helper for Sign In
-          {activeRole !== 'forgot_password' && (
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-center">
-              {activeRole === 'student' ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setStudentIdentifier('101245089');
-                    setStudentPassword('Password123!');
-                  }}
-                  className="text-[11px] font-semibold text-cqTeal-700 hover:text-cqTeal-800 flex items-center gap-1.5 transition-colors"
-                >
-                  <Sparkles size={12} />
-                  <span>Fill sample student credentials (Index: 101245089 • Pass: Password123!)</span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAdminEmail('admin@achimota.edu.gh');
-                    setAdminPassword('Password123!');
-                    setAdminSchool('Achimota Senior High School');
-                  }}
-                  className="text-[11px] font-semibold text-cqTeal-700 hover:text-cqTeal-800 flex items-center gap-1.5 transition-colors"
-                >
-                  <Sparkles size={12} />
-                  <span>Fill sample staff credentials (admin@achimota.edu.gh • Password123!)</span>
-                </button>
-              )}
-            </div>
-          )} */}
         </div>
 
         {/* Link to Register or Back to Sign In */}
@@ -1141,7 +1044,7 @@ export default function SignInPage() {
             <span>
               Haven't created an admission profile yet?{' '}
               <Link to="/register" className="font-bold text-cqTeal-700 hover:text-cqTeal-800 underline">
-                Register your placement
+                Register
               </Link>
             </span>
           )}

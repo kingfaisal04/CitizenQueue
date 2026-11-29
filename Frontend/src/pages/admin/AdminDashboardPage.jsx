@@ -114,33 +114,7 @@ export default function AdminDashboardPage() {
   }, [students, stats, appointments]);
 
   return (
-    <div className="space-y-8 animate-fade-in">
-      
-      {/* Institution Banner */}
-      <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-cqTeal-800 bg-cqTeal-50 px-2.5 py-0.5 rounded-full border border-cqTeal-200">
-            <School size={12} />
-            <span>Senior High School Admissions Desk</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-cqNavy-950">
-            Achimota Senior High School
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-500">
-            Admissions Operations Portal • 2026 Academic Cycle • CSSPS Post-Placement Orchestration
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2.5 shrink-0">
-          <Link
-            to="/admin/documents"
-            className="px-4 py-2.5 rounded-xl bg-cqNavy-950 hover:bg-cqNavy-900 text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5"
-          >
-            <FileText size={14} />
-            <span>Document Verification Desk ({stats.docsAwaitingReview})</span>
-          </Link>
-        </div>
-      </div>
+    <div className="space-y-8 animate-fade-in"> 
 
       {/* Primary KPI Statistic Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

@@ -1,0 +1,590 @@
+================================================================================
+                          CITIZENQUEUE PLATFORM GUIDE
+      Complete Real-Time Application Walkthrough & GES School Configuration
+================================================================================
+
+Version: 1.0
+Platform: CitizenQueue (Ghana SHS Pre-Arrival Admission & Capacity Orchestration)
+Live Frontend: https://citizen-queue.vercel.app
+Compliance Reference: Ghana Education Service (GES) & Data Protection Act (Act 843)
+
+--------------------------------------------------------------------------------
+TABLE OF CONTENTS
+--------------------------------------------------------------------------------
+1. Platform Overview & Purpose
+2. Complete Application Route Reference
+3. Citizen (Student & Guardian) Real-Time Walkthrough
+   3.1 What a Citizen Needs Before Starting
+   3.2 Step-by-Step Journey (Registration to Reporting Day)
+4. School Administrator & Departmental Officer Real-Time Walkthrough
+   4.1 What School Staff Need Before Starting
+   4.2 Staff Roles & Permissions Matrix
+   4.3 Step-by-Step Daily Administrative Operations
+5. Configuring CitizenQueue for Schools & GES Rollout
+   5.1 Onboarding a Single School Right Now (Self-Service Flow)
+   5.2 School Launch Readiness Checklist (First 30 Minutes)
+   5.3 Scaling for GES (Regional & National Multi-School Deployment)
+   5.4 Technical Production Readiness Checklist for Official GES Adoption
+6. Quick Troubleshooting & Operational Reference
+
+
+================================================================================
+1. PLATFORM OVERVIEW & PURPOSE
+================================================================================
+
+CitizenQueue eliminates overcrowding, multiple wasted trips, and manual
+bottlenecks during Senior High School (SHS) admissions in Ghana.
+
+Instead of thousands of newly placed CSSPS students and parents arriving at a
+school on the same day with incomplete documents or wrong prospectus items,
+CitizenQueue orchestrates admissions in two phases:
+
+  PHASE A — Pre-Arrival Digital Readiness (From Home):
+    - Candidate registers their CSSPS placement profile.
+    - Candidate/guardian reviews the school's exact digital prospectus
+      (with Government Free SHS items clearly separated).
+    - Candidate uploads mandatory admission documents for remote desk review.
+    - School officers verify documents online and flag any missing or unclear
+      items BEFORE the family travels.
+
+  PHASE B — Capacity-Controlled Physical Reporting (On Campus):
+    - Once pre-screened, the candidate reserves a real-time reporting time slot
+      with strict seat capacity limits (atomic booking prevents overbooking).
+    - On reporting day, desk officers check the student in, inspect originals
+      against their digital file, and confirm final enrollment.
+
+Core Fairness & Governance Principles Built Into the System:
+  - Strict first-come, capacity-managed scheduling (zero paid priority jumping).
+  - Multi-institution data isolation: every school's students, documents,
+    slots, prospectus, and audit logs are strictly separated by `schoolId`.
+  - Role-based access control (RBAC) across school administrators and
+    departmental officers.
+  - Full audit trail (`AuditLog`) for registrations, logins, document reviews,
+    role changes, key rotations, and unauthorized access attempts.
+
+
+================================================================================
+2. COMPLETE APPLICATION ROUTE REFERENCE
+================================================================================
+
+A. PUBLIC & ONBOARDING ROUTES
+  /                                   Landing Page (live operational metrics,
+                                      platform overview, FAQs, Sign In/Sign Up)
+  /login  (alias: /signin)            Dual Sign-In Desk (Student/Guardian tab,
+                                      School Staff tab, Forgot Password OTP)
+  /register  (alias: /signup)         New Candidate / Guardian Registration
+  /admin/register (/staff/register)   Staff Onboarding (Join Existing School) &
+                                      Register New Institution tabs
+  /institution/register               Direct link to Register New Institution
+  /book  (and /book/:serviceId)       Reporting Appointment Slot Booking Desk
+  /booking-confirmation/:id           Confirmed Appointment Pass & Summary
+  /appointments/:id                   Appointment Details & Status View
+
+B. STUDENT & GUARDIAN PORTAL (Requires Student Login)
+  /dashboard                          Admission Command Centre (overview,
+                                      readiness %, stage, tasks, appointments)
+  /profile                            Admission Profile, Bio-Data, Guardian
+                                      Contacts & Account Recovery Contacts
+  /prospectus                         Digital School Prospectus Checklist
+                                      (School items + GES Free SHS items)
+  /documents                          Mandatory Document Upload & Review Centre
+  /progress                           9-Stage Admission Journey Timeline
+
+C. SCHOOL ADMINISTRATOR & OFFICER PORTAL (Requires Staff Login)
+  /admin                              Admin Command Desk (live cohort metrics,
+                                      bottleneck radar, daily arrival load)
+  /admin/students                     Admitted Student Cohort & Dossier Viewer
+  /admin/documents                    Document Verification & Approval Queue
+  /admin/prospectus                   School Prospectus Requirement Manager
+  /admin/appointments                 Reporting Day Queue & Check-In Desk
+  /admin/availability                 Intake Dates, Time Slots & Capacity Setup
+  /admin/services                     School Service Catalog Manager
+  /admin/staff                        Institution Authorization Key & Staff ID
+                                      Role Management (Primary Admin only)
+
+
+================================================================================
+3. CITIZEN (STUDENT & GUARDIAN) REAL-TIME WALKTHROUGH
+================================================================================
+
+--------------------------------------------------------------------------------
+3.1 WHAT A CITIZEN NEEDS BEFORE STARTING
+--------------------------------------------------------------------------------
+To smoothly complete pre-arrival admission on CitizenQueue, the student or
+parent/guardian should have:
+
+  1. Student Full Name (as printed on the CSSPS placement slip).
+  2. Official BECE Index Number (minimum 8-10 digits, e.g. 101245089).
+  3. Assigned Senior High School name (from CSSPS placement).
+  4. Assigned Academic Programme (General Science, General Arts, Business,
+     Visual Arts, Home Economics, Agricultural Science) & Residential Status
+     (Boarding or Day).
+  5. Active Parent/Guardian Phone Number (mandatory, 9+ digits) and optional
+     Email Address (recommended for OTP password recovery and status updates).
+  6. A secure Account Password:
+     - At least 8 characters long (no maximum length limit).
+     - Must include at least 1 letter (a-z or A-Z) — numbers-only PINs are
+       not allowed.
+  7. Digital copies (clear phone photos or PDF scans, max 5 MB per file,
+     JPG/PNG/PDF format) of mandatory admission credentials:
+     - CSSPS Placement Result Slip
+     - BECE Official Result Slip
+     - Birth Certificate
+     - Passport-sized Photograph
+     - Medical Examination Report
+
+--------------------------------------------------------------------------------
+3.2 STEP-BY-STEP CITIZEN WORKFLOW (REAL TIME)
+--------------------------------------------------------------------------------
+
+STEP 1: CREATE YOUR ADMISSION PROFILE (/register)
+  1. Open the website and click "Sign Up" in the top navbar (or go to /register).
+  2. Section 1 — Candidate & Placement Details:
+     - Enter Student Full Name and BECE Index Number.
+     - In "Assigned Senior High School", start typing the school name, short
+       acronym (e.g., "PRESEC", "Achimota", "Prempeh", "Tamasco", "OWASS"),
+       or region/town. Select the matching school from the live dropdown.
+       (If a newly onboarded school isn't listed yet, you may type its name.)
+     - Select Enrolled Academic Programme, Residential Status (Boarding/Day),
+       BECE Raw Aggregate Score, and Junior High School (JHS) attended.
+     - Notice the live "Student Admission Pass" preview card on the right
+       updates in real time as you fill out your details.
+  3. Section 2 — Parent / Guardian Emergency Contacts:
+     - Enter Guardian Full Name, Relationship, Phone Number (mandatory), and
+       Email Address (optional, recommended).
+  4. Section 3 — Account Password:
+     - Enter and confirm a password (>= 8 characters with at least 1 letter).
+  5. Click "Complete Registration!".
+     - Your account, Student Profile, and 9-stage Admission tracker are saved
+       immediately to MongoDB, and you are taken directly to /dashboard.
+
+STEP 2: SIGNING IN & PASSWORD RECOVERY (/login)
+  - Returning students/guardians click "Sign In", stay on the "Student / Parent"
+    tab, and enter ANY ONE of:
+      * BECE Index Number
+      * Registered Email Address
+      * Registered Phone Number
+    along with their Account Password.
+  - Forgot Password?
+      1. Click "Forgot password?" on the Sign In form.
+      2. Choose recovery channel: "By Email" or "By Phone (SMS)" (or BECE Index).
+      3. Enter the email or phone registered on the account and click
+         "Send Verification Code".
+      4. Enter the 6-digit OTP received, type a new password (>= 8 chars with
+         at least 1 letter), confirm it, and click "Reset Password & Proceed".
+      5. Sign in immediately with your new credentials.
+
+STEP 3: REVIEW YOUR ADMISSION COMMAND CENTRE (/dashboard)
+  - View your live Readiness Score (%), current Admission Stage (e.g. Stage 2
+    of 9), and the "Recommended Next Action" banner guiding you to the single
+    most important next step.
+  - Review Outstanding Tasks, recent School Desk Notifications, and any booked
+    Reporting Visit appointment (with option to view or cancel if plans change).
+
+STEP 4: COMPLETE BIO-DATA & ACCOUNT RECOVERY CONTACTS (/profile)
+  - Navigate to "Admission Profile" (/profile).
+  - Verify your placement data, personal bio-data (gender, date of birth,
+    hometown), and guardian emergency contacts.
+  - Complete "Section 3: Candidate Direct Contact & Account Recovery" with the
+    student's own phone number and email address. Saving updates both the
+    student dossier and the authentication record so OTP password recovery works
+    seamlessly on those contacts.
+
+STEP 5: REVIEW THE DIGITAL SCHOOL PROSPECTUS (/prospectus)
+  - Navigate to "Digital Prospectus" (/prospectus).
+  - Review required items configured by your specific placed school, grouped by
+    category (Clothing & Uniforms, Bedding, Storage Items, Toiletries, Academic
+    Materials).
+  - Check the GES Free SHS section to see items provided free by the Ministry
+    of Education / Free SHS Secretariat so families avoid buying duplicates.
+  - Identify items flagged for optional/required photo pre-screening (e.g.
+    uniforms, metal trunk, house-colour bedding) and mark items as acquired as
+    you prepare.
+
+STEP 6: UPLOAD MANDATORY DOCUMENTS (/documents)
+  - Navigate to "Document Centre" (/documents).
+  - For each required credential (Placement Slip, BECE Result Slip, Birth
+    Certificate, Passport Photo, Medical Report):
+      1. Click Upload / Submit File.
+      2. Select your PDF, JPG, or PNG file (max 5 MB).
+      3. Confirm upload — status changes from "Not Submitted" to "Submitted".
+  - You can also upload additional custom supporting documents if requested.
+  - Watch status badges in real time as school officers review:
+      * Submitted / Under Review -> Waiting on school registry desk.
+      * Accepted -> Cleared! Increases your admission readiness score.
+      * Changes Required -> Read the administrator's exact note (e.g. "Scan is
+        blurry, please re-upload full page") and replace the file immediately.
+
+STEP 7: TRACK YOUR 9-STAGE JOURNEY (/progress)
+  - Open "Journey Timeline" (/progress) to see every milestone from start to
+    final enrollment:
+      Stage 1: CSSPS Placement Accepted / Verified
+      Stage 2: Admission Profile & Guardian Bio-Data Verified
+      Stage 3: Mandatory Documents Uploaded
+      Stage 4: Institutional Document Review Complete
+      Stage 5: Digital Prospectus Item Acquisition
+      Stage 6: Items Visual Inspection & Clearance
+      Stage 7: Capacity & Arrival Appointment Scheduled
+      Stage 8: Reporting Day Check-In & Physical Inspection
+      Stage 9: Official SHS Enrolment Confirmed
+
+STEP 8: BOOK YOUR REPORTING DAY SLOT (/book)
+  - Navigate to "Reporting Booking" (/book).
+  - Step 1: Select the service (e.g. "Fresh SHS Students Admission Completion"),
+    pick an available reporting date, and choose an open time window (live seat
+    availability is shown on every slot).
+  - Step 2: Confirm Student & Guardian contact details (auto-filled from your
+    profile).
+  - Step 3: Review and finalize booking.
+  - You receive a unique Booking Reference Number on /booking-confirmation/:id.
+  - On reporting day, arrive 15 minutes before your slot with all original
+    certificates in a brown envelope. If you need to reschedule, cancel your
+    existing slot from /dashboard so your seat is immediately released back to
+    other families.
+
+
+================================================================================
+4. SCHOOL ADMINISTRATOR & DEPARTMENTAL OFFICER REAL-TIME WALKTHROUGH
+================================================================================
+
+--------------------------------------------------------------------------------
+4.1 WHAT SCHOOL STAFF NEED BEFORE STARTING
+--------------------------------------------------------------------------------
+  A. For the Head of Institution / Primary School Administrator (First-Time Setup):
+     - Official institution details (Official Name, Short Name/Acronym,
+       Category, Region, City/Town).
+     - Administrator's Full Name, Official GES/School Staff ID, Official Email,
+       Phone Number, and secure Password (>= 8 chars, at least 1 letter).
+
+  B. For Additional School Officers (Joining an Already Registered School):
+     - The school must already be registered on CitizenQueue.
+     - The school's private INSTITUTION AUTHORIZATION KEY (obtained from the
+       Headmaster / Primary School Administrator's /admin/staff page).
+     - Their Official GES / Institutional Staff ID (ideally pre-assigned to
+       their role on the school's roster by the Primary Admin).
+     - Official Email, Phone Number, and secure Password.
+
+--------------------------------------------------------------------------------
+4.2 STAFF ROLES & PERMISSIONS MATRIX
+--------------------------------------------------------------------------------
+CitizenQueue enforces role-based access control (RBAC) across 7 institutional
+staff roles:
+
+  1. school_admin (or admin) — Primary School Administrator / Head of Admissions
+     * Full access to all institutional desks: Dashboard, Students, Document
+       Verification, Prospectus, Appointments, Capacity, Services, AND
+       exclusive access to Staff & Key Management (/admin/staff) to view/rotate
+       the Institution Authorization Key and assign/update staff roles.
+
+  2. academic_officer — Academic Affairs Officer
+     * Accesses Dashboard, Students, Document Verification, Prospectus,
+       Appointments, Academic Clearance reviews. Cannot view/rotate the
+       Institution Key or modify staff roles.
+
+  3. finance_officer — School Bursar / Finance Officer
+     * Accesses Dashboard, Students, Appointments, and Finance/Bursary
+       departmental clearances. Cannot view/rotate the Institution Key or
+       modify staff roles.
+
+  4. housemaster — Senior Housemaster / Housemistress
+     * Accesses Dashboard, Students, Prospectus/Item screening, and Reporting
+       Day Appointments for boarding/dormitory onboarding.
+
+  5. registrar — Academic Registrar / Records Officer
+     * Accesses Dashboard, Students, Document Verification, Academic Records,
+       and Collection clearances.
+
+  6. library_officer — Library Clearance Officer
+     * Accesses authorized departmental clearance workflows and student status.
+
+  7. collection_officer — Collection / Desk Officer
+     * Accesses front-desk appointment check-ins and document collection tasks.
+
+IMPORTANT SECURITY RULE:
+  Every staff account is strictly bound to its own `schoolId`. Staff at School A
+  can NEVER view, search, approve, or modify students, documents, slots, or
+  staff belonging to School B.
+
+--------------------------------------------------------------------------------
+4.3 STEP-BY-STEP ADMIN OPERATIONS (REAL TIME)
+--------------------------------------------------------------------------------
+
+STEP 1: SIGN IN TO THE SCHOOL STAFF DESK (/login)
+  1. Go to /login and click the "School Staff" tab.
+  2. Type your Assigned Senior High School in the searchable autocomplete input
+     and select your institution.
+  3. Enter your Staff Email Address and Password, then click "Sign In".
+  4. You are routed directly to the Administrative Command Desk (/admin).
+
+STEP 2: MONITOR OPERATIONS ON THE ADMIN DASHBOARD (/admin)
+  - Review real-time institution metrics:
+      * Total Placed Candidates registered for your school
+      * Pending Documents Awaiting Review
+      * Fully Ready Candidates (>= 85% readiness)
+      * Today's Reporting Queue Load (Booked, Checked In, Completed)
+  - Use quick-action links to jump directly into verification queues or slot
+    capacity scheduling.
+
+STEP 3: MANAGE STAFF ROLES & INSTITUTION KEY (/admin/staff — Primary Admin Only)
+  - Click "Staff & Key" in the top Admin navbar.
+  - Institution Authorization Key Panel:
+      * Click "Reveal" to view your school's private onboarding key
+        (format: CQ-XXXX-XXXXXX).
+      * Click "Copy" to share it privately with authorized school officers.
+      * Click "Rotate / Regenerate Key" anytime a key is compromised or after
+        hiring cycles — the old key is invalidated immediately.
+  - Pre-Assign Roles by Staff ID (Recommended Best Practice):
+      * Enter an officer's GES/Institutional Staff ID (e.g. ACH-FIN-02),
+        select their System Role (e.g. Finance / Bursary Officer), optionally
+        add their name, designation, and department, and click
+        "Assign Role to Staff ID".
+      * When that officer registers at /admin/register using that Staff ID and
+        your Institution Key, the backend AUTOMATICALLY locks them into the
+        exact role you assigned (they cannot self-escalate to school_admin).
+  - Active Registered Staff Directory:
+      * View all active staff for your school.
+      * Change any officer's role inline using the Role dropdown.
+      * Suspend or reactivate an officer's account in one click (primary admins
+        cannot accidentally suspend or demote themselves).
+
+STEP 4: CONFIGURE THE SCHOOL'S DIGITAL PROSPECTUS (/admin/prospectus)
+  - Click "Prospectus" in the Admin navbar.
+  - Add, edit, or delete prospectus items specific to your school (uniforms,
+    house colours, bedding specs, trunks, toiletries, textbooks).
+  - Toggle "Requires Photo Pre-Inspection" on items you want verified before
+    reporting day.
+  - Changes reflect immediately for all candidates placed at your school.
+
+STEP 5: SET UP REPORTING DATES & SLOT CAPACITIES (/admin/availability)
+  - Click "Capacity" in the Admin navbar.
+  - Select your institutional service (e.g. "Fresh SHS Students Admission
+    Completion").
+  - Configure reporting dates, time windows (e.g. 08:30 AM, 09:30 AM, 10:30 AM,
+    01:00 PM), and maximum seat capacity per window (e.g. 25 students per desk
+    window).
+  - Monitor booked vs. remaining seats in real time.
+
+STEP 6: VERIFY CANDIDATE DOCUMENTS (/admin/documents)
+  - Click "Document Verification" in the Admin navbar.
+  - Filter submitted credentials awaiting desk review.
+  - Open and inspect each uploaded document.
+  - Choose an action:
+      * APPROVE ("Accepted"): Clears the credential and automatically updates
+        the student's admission readiness score and stage progress.
+      * REQUEST CHANGES ("Changes Required"): Enter a clear rejection/fix note
+        (e.g. "Birth certificate is cropped — upload full page"). The student
+        sees this immediately in their Document Centre and can re-upload.
+
+STEP 7: INSPECT STUDENT COHORT DOSSIERS (/admin/students)
+  - Click "Students" in the Admin navbar.
+  - Search by candidate name or BECE index number, or filter by programme,
+    residential status (Boarding/Day), or readiness level.
+  - Click any candidate to inspect their full dossier: bio-data, guardian
+    contacts, document statuses, prospectus progress, and appointment status.
+
+STEP 8: RUN REPORTING DAY CHECK-INS (/admin/appointments)
+  - Click "Appointments" in the Admin navbar.
+  - Filter by today's date or search by Booking Reference / BECE Index Number.
+  - As families arrive at the verification desk:
+      1. Mark status: Booked -> Checked In -> In Progress -> Completed
+         (or No-Show if they missed the window).
+      2. Tick off physical original documents on the desk checklist.
+      3. Confirm final enrollment — the student's journey advances to Stage 9.
+
+
+================================================================================
+5. CONFIGURING CITIZENQUEUE FOR SCHOOLS & GES ROLLOUT
+================================================================================
+
+--------------------------------------------------------------------------------
+5.1 ONBOARDING A SINGLE SCHOOL RIGHT NOW (SELF-SERVICE FLOW)
+--------------------------------------------------------------------------------
+Any Ghanaian Senior High School, Technical Institute, or Tertiary Institution
+can be configured live in under 5 minutes without writing a single line of code:
+
+  1. Open: https://citizen-queue.vercel.app/institution/register
+     (or go to /admin/register and click the "Register New Institution" tab).
+  2. Fill Section 1 — Institution Profile:
+     - Official Institution Name (e.g. "Presbyterian Boys' Secondary School")
+     - Short Name / Code (e.g. "PRESEC")
+     - Category (Senior High School / Technical Institute / Tertiary Institution)
+     - Region (choose from all 16 Regions of Ghana)
+     - City / Town (e.g. "Legon, Accra")
+  3. Fill Section 2 — Primary School Administrator (Head of Institution):
+     - Full Name, Official GES Staff ID, Official Email, Phone, Designation.
+  4. Fill Section 3 — Administrator Password (>= 8 chars, at least 1 letter).
+  5. Click "Register Institution & Generate Key".
+  6. What the Backend Automatically Provisions in MongoDB:
+     - Creates a unique isolated `School` tenant (`schoolId`, e.g. inst-presec-a4f1).
+     - Generates a high-entropy private `Institution Authorization Key`
+       (e.g. CQ-PRES-7K9M2X) stored with `select: false` so public APIs never
+       leak it.
+     - Seeds a default active "Fresh SHS Students Admission Completion" service
+       so appointment scheduling is immediately available.
+     - Creates the Headmaster's `school_admin` account and logs the event in
+       the Audit Log.
+     - Redirects straight to /admin/staff with the new Institution Key visible
+       for copying.
+
+--------------------------------------------------------------------------------
+5.2 SCHOOL LAUNCH READINESS CHECKLIST (FIRST 30 MINUTES AFTER REGISTRATION)
+--------------------------------------------------------------------------------
+Before sharing the portal with placed students, the School Administrator should:
+
+  [ ] 1. Copy and safely store the Institution Authorization Key (/admin/staff).
+  [ ] 2. Pre-assign Staff IDs & Roles for the Admissions Officer, Senior
+         Housemaster, Finance Officer, and Verification Officers
+         (/admin/staff).
+  [ ] 3. Have those officers register at /admin/register using the Institution
+         Key and their assigned Staff IDs.
+  [ ] 4. Enter the school's official prospectus items & flag photo-review items
+         (/admin/prospectus).
+  [ ] 5. Generate reporting-week appointment dates and realistic hourly seat
+         capacities based on how many desks/officers are on duty
+         (/admin/availability).
+  [ ] 6. Run 1 test student registration + document upload + appointment booking
+         using a dummy BECE index to verify the full school setup end to end.
+  [ ] 7. Publish the registration link (https://citizen-queue.vercel.app/register)
+         on the school's admission notice / CSSPS welcome letter.
+
+--------------------------------------------------------------------------------
+5.3 SCALING FOR GES (REGIONAL & NATIONAL MULTI-SCHOOL DEPLOYMENT)
+--------------------------------------------------------------------------------
+If the Ghana Education Service (GES) / Ministry of Education adopts
+CitizenQueue across a district, region, or nationwide (~700+ public SHSs), the
+existing multi-tenant architecture is already designed for it. Here is how to
+configure and roll it out professionally:
+
+  1. BULK-IMPORTING THE OFFICIAL GES SCHOOL DIRECTORY
+     - Obtain the official GES CSSPS School Register (CSV/JSON containing
+       GES School Code, Official School Name, Category A/B/C/Technical, Region,
+       District/City, Official Contact Email/Phone).
+     - Run a MongoDB bulk-seed script (extending Backend/scripts/seedDatabase.js)
+       that inserts every GES school into the `School` collection using its
+       official GES School Code as `schoolId` (e.g. "0010101") and generates a
+       unique `authorizationKey` per school.
+     - Export a secure key-distribution sheet per Regional/District Director of
+       Education so each Headmaster receives their school's private key
+       through official GES channels (preventing unauthorized school claiming).
+
+  2. CSSPS PLACEMENT PRE-VERIFICATION INTEGRATION (RECOMMENDED ENHANCEMENT)
+     - Currently, candidates type their BECE Index Number and select their
+       placed school at /register.
+     - For official GES deployment, add a "Placement Roster" collection (or
+       connect directly to the CSSPS API) populated with each academic year's
+       official placement list:
+         { beceIndexNumber, studentFullName, gesSchoolCode, programme,
+           residentialStatus, academicYear }
+     - When a student types their BECE Index Number on /register, the backend
+       instantly verifies and auto-fills their official school, programme, and
+       Boarding/Day status — eliminating typos or false placements.
+
+  3. GOVERNANCE HIERARCHY (SUPER ADMIN / REGIONAL DIRECTORATE)
+     - The `super_admin` role already exists in the backend role model.
+     - Add a GES National / Regional Oversight Dashboard (read-only aggregated
+       analytics across schools: placement registration rates, document
+       clearance bottlenecks, reporting-day turnout, and compliance audits)
+       while keeping individual school operations isolated per `schoolId`.
+
+  4. PHASED GES PILOT ROLLOUT PLAN
+     - Phase 1 (Pilot — 1 Academic Term): 3 to 5 diverse SHS institutions
+       (e.g. 1 Category A urban boarding school, 1 Category B mixed school,
+       1 Day/Community SHS across 2 regions). Gather desk throughput metrics
+       and parent feedback.
+     - Phase 2 (Regional Rollout): Expand to all public SHSs in 1-2 Regional
+       Education Directorates with regional IT support training.
+     - Phase 3 (National CSSPS Rollout): Integrate with CSSPS placement release
+       so every placed student receives a direct CitizenQueue onboarding link
+       alongside their placement slip.
+
+--------------------------------------------------------------------------------
+5.4 TECHNICAL PRODUCTION READINESS CHECKLIST FOR OFFICIAL GES ADOPTION
+--------------------------------------------------------------------------------
+Before running high-volume national admissions (hundreds of thousands of
+candidates during CSSPS placement week), configure these production upgrades:
+
+  [ ] 1. PERMANENT CLOUD OBJECT STORAGE (CRITICAL)
+         - Currently, if S3/R2 env vars are omitted, document uploads fall back
+           to the local/mock storage adapter.
+         - Configure AWS S3 or Cloudflare R2 credentials in Backend environment
+           variables (`STORAGE_PROVIDER=s3`, `S3_BUCKET`, `S3_REGION`,
+           `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`) with private bucket
+           policies and short-lived presigned URLs so student certificates are
+           encrypted at rest and never publicly accessible.
+
+  [ ] 2. REAL GHANAIAN SMS & EMAIL OTP GATEWAY
+         - Currently, `Backend/services/emailService.js` logs OTPs in dev mode.
+         - Wire a Ghanaian SMS provider (Hubtel, Arkesel, or mNotify) for
+           instant SMS OTP delivery to MTN, Telecel, and AT numbers, plus an
+           authenticated transactional email provider (AWS SES, Resend, or
+           SendGrid) on an official domain (e.g. noreply@citizenqueue.gov.gh).
+
+  [ ] 3. PRODUCTION HOSTING & HIGH-AVAILABILITY DATABASE
+         - Upgrade Backend from Render Free Tier (which sleeps after 15 mins of
+           inactivity) to always-on auto-scaling instances (Render Standard/Pro,
+           AWS ECS, or Azure App Service).
+         - Upgrade MongoDB Atlas to a dedicated M10+ replica set with automated
+           daily snapshots, point-in-time recovery, and VPC peering / IP
+           allowlisting.
+
+  [ ] 4. STRICT PRODUCTION ENVIRONMENT VARIABLES
+         Backend (Render / Cloud Host):
+           NODE_ENV=production
+           MONGO_URI=<dedicated-production-atlas-uri>
+           JWT_ACCESS_SECRET=<64-char-cryptographic-random-secret>
+           JWT_REFRESH_SECRET=<64-char-cryptographic-random-secret>
+           CLIENT_URL=https://<official-frontend-domain>
+           ALLOWED_ORIGINS=https://<official-frontend-domain>
+         Frontend (Vercel / Cloud CDN):
+           VITE_API_URL=https://<official-backend-domain>/api/v1
+
+  [ ] 5. GHANA DATA PROTECTION ACT (ACT 843) COMPLIANCE
+         - Register the platform as a Data Controller/Processor with the Data
+           Protection Commission (Ghana).
+         - Define an official data retention schedule for student medical
+           reports, birth certificates, and audit logs.
+         - Enable HTTPS-only transport (HSTS), encrypted backups, and periodic
+           security penetration testing.
+
+
+================================================================================
+6. QUICK TROUBLESHOOTING & OPERATIONAL REFERENCE
+================================================================================
+
+  ISSUE: "Cannot connect to CitizenQueue API server"
+    - Verify the live backend health check opens cleanly:
+      https://citizenqueue.onrender.com/health  (should return status: healthy)
+    - On Vercel: verify `VITE_API_URL=https://citizenqueue.onrender.com/api/v1`
+      is set under Settings -> Environment Variables (Production) and redeploy.
+    - Locally: ensure `cd Backend && npm run dev` is running on port 5000 and
+      `Frontend/.env` points to `http://localhost:5000/api/v1` (or the live
+      Render URL).
+
+  ISSUE: First request on Render Free Tier feels slow (20-40 seconds)
+    - Render Free Tier spins down after 15 minutes of inactivity. The frontend
+      timeout is configured to 45 seconds to handle wake-up gracefully. Upgrade
+      to an always-on Render plan for instant responses in production.
+
+  ISSUE: "Invalid Institution Authorization Key" during Staff Registration
+    - Ask the school's Primary Administrator to open /admin/staff, reveal and
+      copy the current active key (keys change immediately when rotated).
+    - For legacy seeded demo schools that have not rotated a key yet, the
+      initial fallback key is `GES-SHS-2026`.
+
+  ISSUE: Password rejected during Registration or Reset
+    - Password must be at least 8 characters long AND contain at least 1
+      letter (a-z or A-Z). There is no 8-character maximum limit.
+
+  ISSUE: Staff signed up but cannot access /admin/staff
+    - /admin/staff is intentionally restricted to `school_admin` / `admin`
+      accounts so departmental officers (e.g. finance_officer, housemaster)
+      cannot view or rotate the school's Institution Key or elevate roles.
+
+  ISSUE: Page refresh returns 404 on Vercel
+    - Confirmed solved via `Frontend/vercel.json` SPA rewrite rules
+      (`/(.*) -> /index.html`). Ensure Vercel Root Directory is set to
+      `Frontend` (exact capitalization).
+
+================================================================================
+                          END OF CITIZENQUEUE GUIDE
+================================================================================
