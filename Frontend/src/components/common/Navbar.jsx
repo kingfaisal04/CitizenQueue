@@ -45,7 +45,6 @@ export default function Navbar() {
     isAdmin,
     isAuthenticated,
     logout,
-    loginAsAdmin,
     loginAsCitizen
   } = useAuth();
 
@@ -311,24 +310,22 @@ export default function Navbar() {
                           </Link>
                         </div>
 
-                        {/* Role Switcher */}
-                        <div className="py-1 border-b border-slate-100">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setUserMenuOpen(false);
-                              if (isAdmin) {
+                        {/* Role Switcher (Staff only) */}
+                        {isAdmin && (
+                          <div className="py-1 border-b border-slate-100">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setUserMenuOpen(false);
                                 loginAsCitizen();
-                              } else {
-                                loginAsAdmin();
-                              }
-                            }}
-                            className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100/80 hover:text-cqNavy-950 flex items-center gap-2.5 transition-colors"
-                          >
-                            <Shield size={14} className="text-cqTeal-600" />
-                            <span>{isAdmin ? 'Switch to Student View' : 'Switch to School Staff Desk'}</span>
-                          </button>
-                        </div>
+                              }}
+                              className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100/80 hover:text-cqNavy-950 flex items-center gap-2.5 transition-colors"
+                            >
+                              <Shield size={14} className="text-cqTeal-600" />
+                              <span>Switch to Student View</span>
+                            </button>
+                          </div>
+                        )}
 
                         {/* Sign Out */}
                         <div className="pt-1">
@@ -508,22 +505,20 @@ export default function Navbar() {
             </div>
 
             {/* Actions */}
-            <div className="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  if (isAdmin) {
+            <div className={`pt-3 border-t border-slate-100 grid grid-cols-1 ${isAdmin ? 'sm:grid-cols-2' : ''} gap-2`}>
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
                     loginAsCitizen();
-                  } else {
-                    loginAsAdmin();
-                  }
-                }}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-cqNavy-950 bg-slate-100 hover:bg-slate-200/80 rounded-xl transition-colors border border-slate-200/90"
-              >
-                <Shield size={14} className="text-cqTeal-600" />
-                <span>{isAdmin ? 'Switch to Student View' : 'Switch to Staff Desk'}</span>
-              </button>
+                  }}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-cqNavy-950 bg-slate-100 hover:bg-slate-200/80 rounded-xl transition-colors border border-slate-200/90"
+                >
+                  <Shield size={14} className="text-cqTeal-600" />
+                  <span>Switch to Student View</span>
+                </button>
+              )}
 
               <button
                 type="button"

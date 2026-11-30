@@ -2,17 +2,18 @@
  * CitizenQueue - Role-Based Route Guard
  * 
  * Enforces role authorization (e.g. 'admin' or 'student'/'citizen').
- * If user lacks required role, renders an informative access-restricted screen
- * with quick actions to switch demo roles or navigate home.
+ * If user lacks required role, renders an access-restricted screen directing
+ * them back to their authorized workspace or to the sign-in page.
  */
 
 import React from 'react';
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { ShieldAlert, ArrowLeft, UserCheck } from 'lucide-react';
+import { ShieldAlert, ArrowLeft, LogIn, LayoutDashboard } from 'lucide-react';
 
 export default function RoleRoute({ allowedRoles = [], children }) {
-  const { currentUser, hasRole, loginAsCitizen, loginAsAdmin } = useAuth();
+  const { currentUser, hasRole, isAdmin, isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate();
   const currentRole = currentUser?.role || 'guest';
 
   // Check if role is authorized using centralized AuthContext role mapping
@@ -23,6 +24,13 @@ export default function RoleRoute({ allowedRoles = [], children }) {
     const requiredRoleName = allowedRoles.includes('admin')
       ? 'Institutional Administrator'
       : 'Admitted Student or Guardian';
+
+    const handleSwitchAccount = async () => {
+      if (isAuthenticated) {
+        await logout();
+      }
+      navigate('/login');
+    };
 
     return (
       <div className="min-h-[70vh] flex items-center justify-center p-4">
@@ -42,27 +50,24 @@ export default function RoleRoute({ allowedRoles = [], children }) {
           </p>
 
           <div className="flex flex-col gap-3">
-            {allowedRoles.includes('admin') && (
-              <button
-                type="button"
-                onClick={() => loginAsAdmin()}
+            {isAuthenticated && (
+              <Link
+                to={isAdmin ? '/admin' : '/dashboard'}
                 className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-cqNavy-900 text-white rounded-xl text-sm font-semibold hover:bg-cqNavy-950 transition-colors shadow-sm"
               >
-                <UserCheck className="w-4 h-4 text-cqTeal-400" />
-                Switch Session to School Administrator Desk
-              </button>
+                <LayoutDashboard className="w-4 h-4 text-cqTeal-400" />
+                {isAdmin ? 'Return to Staff Desk' : 'Return to Student Dashboard'}
+              </Link>
             )}
 
-            {(allowedRoles.includes('student') || allowedRoles.includes('citizen')) && (
-              <button
-                type="button"
-                onClick={() => loginAsCitizen()}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-cqTeal-600 text-white rounded-xl text-sm font-semibold hover:bg-cqTeal-700 transition-colors shadow-sm"
-              >
-                <UserCheck className="w-4 h-4" />
-                Switch Session to Admitted Student
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={handleSwitchAccount}
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-cqTeal-600 text-white rounded-xl text-sm font-semibold hover:bg-cqTeal-700 transition-colors shadow-sm"
+            >
+              <LogIn className="w-4 h-4" />
+              Sign In with Authorized Account
+            </button>
 
             <Link
               to="/"

@@ -19,7 +19,6 @@ import {
   TrendingUp,
   Calendar,
   LogOut,
-  Shield,
   Menu,
   X,
   CheckCircle2,
@@ -29,7 +28,7 @@ import {
 } from 'lucide-react';
 
 export default function StudentLayout() {
-  const { currentUser, studentProfile, admissionData, loginAsAdmin, logout } = useAuth();
+  const { currentUser, studentProfile, admissionData, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -163,15 +162,6 @@ export default function StudentLayout() {
               <Phone size={11} className="text-cqTeal-400 shrink-0" />
               <span>GES Desk: 030 274 0000</span>
             </span>
-            <span className="text-slate-600">|</span>
-            <Link
-              to="/admin"
-              onClick={loginAsAdmin}
-              className="text-xs font-semibold text-slate-200 hover:text-white flex items-center gap-1 transition-colors whitespace-nowrap"
-            >
-              <Shield size={12} className="text-cqTeal-400 shrink-0" />
-              <span>Staff Desk</span>
-            </Link>
           </div>
         </div>
       </div>
@@ -298,19 +288,6 @@ export default function StudentLayout() {
                         <ArrowLeft size={14} className="text-slate-400 group-hover:text-cqTeal-600 transition-colors" />
                         <span>Public Home Overview</span>
                       </Link>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setUserDropdownOpen(false);
-                          loginAsAdmin();
-                          navigate('/admin');
-                        }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100/80 hover:text-cqNavy-950 flex items-center gap-2.5 transition-colors"
-                      >
-                        <Shield size={14} className="text-cqTeal-600" />
-                        <span>Switch to School Staff Desk</span>
-                      </button>
                     </div>
 
                     <div className="pt-1">
@@ -444,18 +421,14 @@ export default function StudentLayout() {
 
             {/* Mobile Actions */}
             <div className="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  loginAsAdmin();
-                  navigate('/admin');
-                }}
+              <Link
+                to="/"
+                onClick={() => setMobileMenuOpen(false)}
                 className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-cqNavy-950 bg-slate-100 hover:bg-slate-200/80 rounded-xl transition-colors border border-slate-200/90"
               >
-                <Shield className="w-4 h-4 text-cqTeal-600" />
-                <span>Switch to Staff Desk</span>
-              </button>
+                <ArrowLeft className="w-4 h-4 text-cqTeal-600" />
+                <span>Public Home Overview</span>
+              </Link>
 
               <button
                 type="button"
