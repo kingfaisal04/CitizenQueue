@@ -28,7 +28,6 @@ import {
   ShieldCheck,
   Search,
   Clock,
-  Sparkles,
   ZoomIn,
   ZoomOut,
   RotateCw,
@@ -1501,7 +1500,7 @@ export default function AdminDocumentReviewPage() {
       {/* 8. Floating Toast Notification */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 bg-cqNavy-950 text-white text-xs px-4 py-3 rounded-2xl shadow-xl border border-cqNavy-800 flex items-center gap-2.5 animate-fade-in">
-          <Sparkles size={15} className="text-cqTeal-400 shrink-0" />
+          <CheckCircle2 size={15} className="text-cqTeal-400 shrink-0" />
           <span className="font-medium">{toastMessage}</span>
         </div>
       )}

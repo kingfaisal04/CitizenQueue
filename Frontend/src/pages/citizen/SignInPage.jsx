@@ -22,7 +22,6 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
-  Sparkles,
   ArrowRight,
   ArrowLeft,
   Mail,
@@ -502,7 +501,7 @@ export default function SignInPage() {
                 <ArrowRight size={16} />
               </button>
             </form>
-          )}
+          )}  
 
           {/* 2. ADMIN FORM */}
           {activeRole === 'admin' && (

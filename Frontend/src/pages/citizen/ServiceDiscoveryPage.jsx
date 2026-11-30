@@ -19,7 +19,7 @@ import {
   AlertCircle,
   Building2,
   ChevronRight,
-  Sparkles,
+  LayoutGrid,
   X
 } from 'lucide-react';
 import { ServiceService } from '../../services/serviceService';
@@ -99,7 +99,7 @@ export default function ServiceDiscoveryPage() {
       {/* Header and Context */}
       <div className="max-w-3xl space-y-2 mb-8">
         <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-cqTeal-700 bg-cqTeal-50 px-2.5 py-1 rounded-full border border-cqTeal-200">
-          <Sparkles size={12} />
+          <LayoutGrid size={12} />
           <span>Catalog</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-cqNavy-950 tracking-tight">

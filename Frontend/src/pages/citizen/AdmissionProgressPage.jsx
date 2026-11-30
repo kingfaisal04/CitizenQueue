@@ -14,7 +14,7 @@ import {
   Circle,
   Clock,
   ArrowRight,
-  Sparkles,
+  ClipboardList,
   ChevronRight,
   School
 } from 'lucide-react';
@@ -274,7 +274,7 @@ export default function AdmissionProgressPage() {
       {/* Reporting Day Preparation Tips */}
       <div className="p-6 bg-slate-900 rounded-3xl text-white space-y-3">
         <div className="flex items-center gap-2 text-cqTeal-400 text-xs font-bold uppercase tracking-wider">
-          <Sparkles size={14} />
+          <ClipboardList size={14} />
           <span>Physical Reporting Instructions</span>
         </div>
         <h3 className="text-lg font-bold">When Arriving on School Premises</h3>

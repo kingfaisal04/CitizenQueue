@@ -29,7 +29,7 @@ import {
   Bed,
   Box,
   BookOpen,
-  Sparkles,
+  Package,
   RotateCcw,
   CheckCircle2,
   Gift,
@@ -239,7 +239,7 @@ export default function DigitalProspectusPage() {
     if (c.includes('welfare') || c.includes('boarding') || c.includes('school')) {
       return <School size={15} className="text-cqTeal-600" />;
     }
-    return <Sparkles size={15} className="text-cqTeal-600" />;
+    return <Package size={15} className="text-cqTeal-600" />;
   };
 
   return (

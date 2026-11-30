@@ -17,7 +17,6 @@ import {
   Eye,
   Trash2,
   ShieldCheck,
-  Sparkles,
   X,
   FileCheck2,
   AlertTriangle,
@@ -737,7 +736,7 @@ export default function DocumentCentrePage() {
       {/* Floating feedback toast */}
       {feedbackToast && (
         <div className="fixed bottom-6 right-6 z-50 bg-cqNavy-950 text-white text-xs px-4 py-2.5 rounded-xl shadow-xl border border-cqNavy-800 flex items-center gap-2 animate-fade-in">
-          <Sparkles size={14} className="text-cqTeal-400" />
+          <CheckCircle2 size={14} className="text-cqTeal-400" />
           <span>{feedbackToast}</span>
         </div>
       )}

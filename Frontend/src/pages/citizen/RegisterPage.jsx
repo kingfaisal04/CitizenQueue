@@ -19,7 +19,6 @@ import {
   UserPlus,
   AlertCircle,
   CheckCircle2,
-  Sparkles,
   ArrowRight,
   Lock,
   Eye,
@@ -349,7 +348,7 @@ export default function RegisterPage() {
           onClick={handleFillDemoData}
           className="inline-flex items-center gap-1 text-cqTeal-700 hover:text-cqTeal-800 font-semibold hover:underline self-start sm:self-auto"
         >
-          <Sparkles size={13} />
+          <UserPlus size={13} />
           <span>Quick fill sample candidate</span>
         </button> */}
       </div>

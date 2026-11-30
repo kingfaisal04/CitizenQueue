@@ -22,7 +22,6 @@ import {
   ArrowLeft,
   ArrowRight,
   AlertCircle,
-  Sparkles,
   School,
   GraduationCap,
   FileCheck2,
@@ -674,7 +673,7 @@ export default function BookingPage() {
               disabled={isSubmitting}
               className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-cqNavy-950 hover:bg-cqNavy-900 text-white text-sm font-bold transition-all shadow-md active:scale-[0.98]"
             >
-              <Sparkles size={16} className="text-cqTeal-400" />
+              <FileCheck2 size={16} className="text-cqTeal-400" />
               <span>{isSubmitting ? 'Confirming Slot...' : 'Confirm & Generate Reporting Pass'}</span>
             </button>
           </div>
