@@ -23,7 +23,6 @@ import {
   X,
   CheckCircle2,
   ChevronDown,
-  Phone,
   ArrowLeft
 } from 'lucide-react';
 
@@ -138,35 +137,8 @@ export default function StudentLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 font-sans text-slate-900 antialiased">
-      
-      {/* 1. Official Pre-Arrival Policy Top Notice (Hidden on mobile devices) */}
-      <div className="hidden sm:block bg-gradient-to-r from-cqNavy-950 via-cqNavy-900 to-cqNavy-950 text-white text-[11px] py-1.5 px-4 border-b border-cqNavy-800/90">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="flex h-2 w-2 relative shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span className="truncate text-slate-300">
-              <strong className="text-white font-semibold">Republic of Ghana</strong> • Senior High School Pre-Arrival Admission Orchestration
-            </span>
-          </div>
 
-          <div className="hidden sm:flex items-center gap-3 md:gap-4 shrink-0 text-slate-300 text-[11px]">
-            <span className="flex items-center gap-1 text-cqTeal-300 whitespace-nowrap">
-              <CheckCircle2 size={12} className="text-emerald-400 shrink-0" />
-              <span>Zero Intermediary Fees</span>
-            </span>
-            <span className="hidden md:inline text-slate-600">|</span>
-            <span className="hidden md:flex items-center gap-1 text-slate-300 whitespace-nowrap">
-              <Phone size={11} className="text-cqTeal-400 shrink-0" />
-              <span>GES Desk: 030 274 0000</span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. Main Student Portal Header */}
+      {/* Main Student Portal Header */}
       <header
         className={`sticky top-0 z-40 backdrop-blur-xl border-b transition-all duration-300 ${
           isScrolled
